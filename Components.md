@@ -1,5 +1,5 @@
-It is crucial to know how is ActionMailerNext constructed. 
-Here are the basic components you need to know :
+It is crucial to know how is ActionMailerNext constructed.
+Here are the basic components you need to know about :
 
 ### ActionMailerNet 
 This project contains generic code that can be applied to either the MVC or Standalone versions of ActionMailerNext. This DLL is referenced by the other two projects as sort of a "Core" set of functionality.
