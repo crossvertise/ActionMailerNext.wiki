@@ -1,4 +1,4 @@
-There is a little bit of configuration that needs to be done. Under the hood, ActionMailerNet is using _System.Net.Mail.SmtpClient_ to send all SMTP messages and _MandrillDotNet_ project (https://github.com/shawnmclean/Mandrill-dotnet) to send all Mandrill messages. 
+There is a little bit of configuration that needs to be done. Under the hood, ActionMailerNet is using _System.Net.Mail.SmtpClient_ to send all SMTP messages and _[MandrillDotNet](https://github.com/shawnmclean/Mandrill-dotnet)_ to send all Mandrill messages. 
 This means that you need to add some configuration options in your project's Web.config file.
 
 ***
