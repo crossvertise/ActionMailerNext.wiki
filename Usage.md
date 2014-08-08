@@ -2,10 +2,11 @@
 Create a new controller in your project. Here it was called _MyController_, but any name will do. Inside your controller, each action will need to return **EmailResult** objects. The best way to do that is to use the handy **Email()** method.
 
 ***
+**MVC**
 ```c#
 public class MyController : MailerBase
 {
- public EmailResult BeckhamEmail()
+ public EmailResult BeckhamEmail(VBeckham model)
  {
    //Choosing the Email method (SMTP, Mandrill, etc..)
    SetMailMethod(MailMethod.SMTP);
@@ -24,6 +25,27 @@ public class MyController : MailerBase
  }
 }
 ```
+**Standalone**
+```c#
+public class MyController : RazorMailerBase {  
+ public override string ViewPath 
+ {
+  get { return "Templates"; }
+ }
+
+ public RazorEmailResult BeckhamEmail(VBeckham model) 
+ {
+   // Setting up needed properties
+   MailAttributes.From = new MailAddress("d.beckham@someclub.com", "Mr. Beckham");
+   MailAttributes.To.Add(new MailAddress(model.EmailAddress));
+   MailAttributes.Subject = "Check my new sunglasses";
+   MailAttributes.Priority = MailPriority.High;
+  
+   //Calling the view which form the email body
+   return Email("newSunglassesView", model);
+ }
+}
+```
 ***
 
 ### Step 2
@@ -37,7 +59,7 @@ To specify the format of your view, just append the format to the view's name. F
 ***
 ```html
 @using ActionMailerNext
-@model bechkham
+@model VBeckham
 
 @{
     Layout = null;
@@ -55,7 +77,7 @@ Now it's just a matter of calling your action directly any time you need to send
 
 ***
 ```c#
-new MyController().BeckhamEmail(beckham).Deliver();
+new MyController().BeckhamEmail(vbeckham).Deliver();
 ```
 ***
 
